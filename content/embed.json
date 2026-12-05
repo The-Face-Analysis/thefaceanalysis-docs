@@ -6,7 +6,7 @@
       "name": "Face shape",
       "title": "Find your face shape",
       "what": "Which of seven face shapes a front photo reads as, from the width and length of forehead, cheekbones and jaw.",
-      "fullPath": "/face-shape-detector",
+      "fullPath": "/face-shape",
       "attrPath": "/face-shape"
     },
     {
