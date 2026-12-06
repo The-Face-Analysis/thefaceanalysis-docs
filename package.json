@@ -4,12 +4,15 @@
   "private": true,
   "description": "Developer documentation for The Face Analysis (docs.thefaceanalysis.com): static HTML generated at build time. Tool reference comes from the published MCP package, so it cannot drift from the server.",
   "type": "module",
-  "scripts": { "build": "node build.mjs", "serve": "npx --yes serve dist -l 4000" },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx --yes serve dist -l 4000"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "thefaceanalysis-data": "^0.1.0",
-    "thefaceanalysis-embed": "^0.3.0",
-    "thefaceanalysis-mcp": "^0.1.0"
+    "thefaceanalysis-data": "^0.1.1",
+    "thefaceanalysis-embed": "^0.3.2",
+    "thefaceanalysis-mcp": "^0.1.1"
   },
   "license": "MIT"
 }
