@@ -41,7 +41,7 @@ async function resolveFile(pathname) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url ?? "/", "http://x");
-  const base = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" };
+  const base = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "Strict-Transport-Security": "max-age=31536000; includeSubDomains" };
   if (pathname === "/health") { res.writeHead(200, { ...base, "Content-Type": "text/plain" }).end("ok\n"); return; }
   if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { ...base, Allow: "GET, HEAD" }).end(); return; }
   try {

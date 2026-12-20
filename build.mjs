@@ -107,7 +107,7 @@ pages.push({
 
 pages.push({
   path: "/quickstart", label: "Quickstart", title: "Quickstart: Connect an AI Assistant to Face Measurement Data",
-  description: "Add the hosted MCP server to Claude, ChatGPT, Codex or Cursor, ask a question, verify with curl, then use the dataset and the widget. Copy-paste commands.",
+  description: "Add the hosted MCP server to Claude, ChatGPT, Codex or Cursor, ask a question, verify with curl, then use the dataset and the widget in your code.",
   h1: "Quickstart",
   lede: "Connect an AI assistant to the face measurement data, check it works, then use the dataset and the widget. No account and no API key are needed for any step.",
   blocks: [
@@ -131,7 +131,7 @@ pages.push({
 });
 
 pages.push({
-  path: "/mcp", label: "Overview", title: "MCP Server: Face Measurement Stats & Face Shape Classifier",
+  path: "/mcp", label: "Overview", title: "MCP Server: Face Measurement Data & Shape Classifier",
   description: "A free, read-only MCP server with sourced face measurement statistics from 102 faces, face type rules and a face shape classifier. Hosted URL or npx.",
   h1: "MCP server",
   lede: `A free, read-only Model Context Protocol server. It gives an AI assistant sourced face measurement statistics, the exact rules behind each face, eye, lip and nose type, the methodology with its limits, and the site's seven-rule face shape classifier. Hosted at \`${URL_MCP}\`, or run locally with \`npx -y ${S.MCP_NPM}\`.`,
@@ -165,7 +165,7 @@ const clientDescription = (c) => {
 for (const c of clients) {
   pages.push({
     path: `/mcp/${c.id}`, label: c.name,
-    title: `${c.name === "Claude (claude.ai and Desktop)" ? "Claude.ai and Desktop" : c.name}: Connect The Face Analysis MCP Server`,
+    title: `${c.name === "Claude (claude.ai and Desktop)" ? "Claude.ai and Desktop" : c.name}: The Face Analysis MCP Setup`,
     description: clientDescription(c),
     h1: `Connect ${c.name}`,
     lede: c.summary,
@@ -193,8 +193,8 @@ pages.push({
 
 const colRows = S.CSV_COLUMNS.map(([c, v]) => [`\`${c}\``, v]);
 pages.push({
-  path: "/data", label: "Files and schema", title: "Face Measurement Dataset: JSON and CSV, Schema and License",
-  description: "Download face measurement statistics from 102 faces as JSON and CSV: fWHR, midface ratio, symmetry, canthal tilt and PD. Columns, examples, CC BY 4.0.",
+  path: "/data", label: "Files and schema", title: "Face Measurement Dataset: JSON, CSV and License",
+  description: "Download face measurement statistics from 102 faces as JSON and CSV: fWHR, midface ratio, symmetry and canthal tilt. Columns, examples, CC BY 4.0.",
   h1: "Face measurement dataset",
   lede: `Four files carry the statistics shown on the [face measurement statistics page](${MAIN}/face-measurement-statistics): percentiles of each measurement from ${ref.sample.n} adult faces, the face, eye, lip and nose type rules, every classification threshold and the dated change history. Free to download and reuse under CC BY 4.0. No file contains a photo or a per-face value.`,
   blocks: [
