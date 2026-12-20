@@ -23,7 +23,7 @@ const embedPkg = readJson(join(embedDir, "package.json"));
 const changelog = readJson(join(dataDir, "changelog.json"));
 const ref = readJson(join(dataDir, "reference-set.json"));
 
-const UPDATED = "2026-10-18";
+const UPDATED = "2026-12-20";
 const URL_MCP = S.MCP_URL;
 const code = (label, c) => ({ t: "code", label, code: c });
 
@@ -80,8 +80,8 @@ const clients = S.MCP_CLIENTS;
 const pages = [];
 
 pages.push({
-  path: "/", label: "Overview", title: "The Face Analysis Developer Docs: MCP Server, Dataset and Widget",
-  description: "Developer documentation for The Face Analysis: an MCP server for AI assistants, a face measurement dataset (JSON and CSV, CC BY 4.0) and an embeddable face shape widget. Free and open source.",
+  path: "/", label: "Overview", title: "The Face Analysis Developer Docs: MCP, Dataset and Widget",
+  description: "Developer documentation for The Face Analysis: an MCP server for AI assistants, a face measurement dataset and embeddable widgets. Free, open source.",
   h1: "The Face Analysis developer docs",
   lede: "Three free, open-source building blocks from [The Face Analysis](" + MAIN + "): an MCP server that lets AI assistants look up sourced face measurement statistics, the dataset behind those statistics as JSON and CSV, and an embeddable widget that puts the face shape finder on any website.",
   blocks: [
@@ -106,7 +106,7 @@ pages.push({
 });
 
 pages.push({
-  path: "/quickstart", label: "Quickstart", title: "Quickstart: Connect an AI Assistant to Face Measurement Data in Two Minutes",
+  path: "/quickstart", label: "Quickstart", title: "Quickstart: Connect an AI Assistant to Face Measurement Data",
   description: "Add the hosted MCP server to Claude, ChatGPT, Codex or Cursor, ask a question, verify with curl, then use the dataset and the widget. Copy-paste commands.",
   h1: "Quickstart",
   lede: "Connect an AI assistant to the face measurement data, check it works, then use the dataset and the widget. No account and no API key are needed for any step.",
@@ -131,8 +131,8 @@ pages.push({
 });
 
 pages.push({
-  path: "/mcp", label: "Overview", title: "MCP Server: Face Measurement Statistics and Face Shape Classifier for AI Assistants",
-  description: "A free, read-only MCP server with sourced face measurement statistics from 102 faces, face type rules, methodology and a seven-rule face shape classifier. Hosted URL or npx; open source.",
+  path: "/mcp", label: "Overview", title: "MCP Server: Face Measurement Stats & Face Shape Classifier",
+  description: "A free, read-only MCP server with sourced face measurement statistics from 102 faces, face type rules and a face shape classifier. Hosted URL or npx.",
   h1: "MCP server",
   lede: `A free, read-only Model Context Protocol server. It gives an AI assistant sourced face measurement statistics, the exact rules behind each face, eye, lip and nose type, the methodology with its limits, and the site's seven-rule face shape classifier. Hosted at \`${URL_MCP}\`, or run locally with \`npx -y ${S.MCP_NPM}\`.`,
   blocks: [
@@ -155,11 +155,18 @@ pages.push({
   ],
 });
 
+/** Meta description ≤155 karakter: özet sığmazsa kısa kuyruk (Screaming Frog 2026-12-20). */
+const clientDescription = (c) => {
+  const lead = `How to add The Face Analysis MCP server to ${c.id === "other" ? "any other client" : c.name}`;
+  const full = `${lead}: ${c.summary.replace(/`/g, "")}`;
+  return full.length <= 155 ? full : `${lead}: steps, configuration and a check that it works.`;
+};
+
 for (const c of clients) {
   pages.push({
     path: `/mcp/${c.id}`, label: c.name,
-    title: `Connect ${c.name} to The Face Analysis MCP Server`,
-    description: `How to add The Face Analysis MCP server to ${c.name}: ${c.summary.replace(/`/g, "")}`.slice(0, 200),
+    title: `${c.name === "Claude (claude.ai and Desktop)" ? "Claude.ai and Desktop" : c.name}: Connect The Face Analysis MCP Server`,
+    description: clientDescription(c),
     h1: `Connect ${c.name}`,
     lede: c.summary,
     blocks: [
@@ -186,8 +193,8 @@ pages.push({
 
 const colRows = S.CSV_COLUMNS.map(([c, v]) => [`\`${c}\``, v]);
 pages.push({
-  path: "/data", label: "Files and schema", title: "Face Measurement Dataset: JSON and CSV Files, Schema, Examples and License",
-  description: "Download face measurement statistics from 102 faces as JSON and CSV: fWHR, midface ratio, symmetry, canthal tilt, pupillary distance, type rules and thresholds. Columns, examples in curl, JavaScript, Python and R. CC BY 4.0.",
+  path: "/data", label: "Files and schema", title: "Face Measurement Dataset: JSON and CSV, Schema and License",
+  description: "Download face measurement statistics from 102 faces as JSON and CSV: fWHR, midface ratio, symmetry, canthal tilt and PD. Columns, examples, CC BY 4.0.",
   h1: "Face measurement dataset",
   lede: `Four files carry the statistics shown on the [face measurement statistics page](${MAIN}/face-measurement-statistics): percentiles of each measurement from ${ref.sample.n} adult faces, the face, eye, lip and nose type rules, every classification threshold and the dated change history. Free to download and reuse under CC BY 4.0. No file contains a photo or a per-face value.`,
   blocks: [
@@ -233,8 +240,8 @@ const toolTable = { t: "table", head: ["`tool`", "Widget", "What it measures", "
 const WORKS = { script: "Script version works", iframe: "Plan limits apply", link: "Link only", check: "Check in your editor" };
 
 pages.push({
-  path: "/embed", label: "Embed the widgets", title: "Embed Free Face Measurement Widgets: Script, Web Component and React",
-  description: `Add ${E.tools.length} free face measurement widgets to any website: face shape, eye shape, fWHR, symmetry and more. Script tag, web component or React; platform guide, options and terms.`,
+  path: "/embed", label: "Embed the widgets", title: "Embed Free Face Measurement Widgets: Script, Tag or React",
+  description: `Add ${E.tools.length} free face measurement widgets to any website: face shape, eye shape, fWHR and more. Script tag, web component or React; options and terms.`,
   h1: "Embed face measurement widgets",
   lede: `${E.tools.length} free face measurement widgets for any website: a visitor chooses a photo, the measurement runs in their browser, and your page shows their result with a credit link to [The Face Analysis](${MAIN}). Add one with a script tag, a web component or a React component. No sign-up, no API key, free on commercial sites too.`,
   faq: E.faq,
@@ -295,8 +302,8 @@ pages.push({
 const trouble = S.MCP_TROUBLESHOOTING;
 const faq = S.MCP_FAQ;
 pages.push({
-  path: "/faq", label: "FAQ and troubleshooting", title: "FAQ and Troubleshooting for the MCP Server, Dataset and Widget",
-  description: "Answers about The Face Analysis MCP server, dataset and widget: accounts, accuracy, citing, licenses, and fixes when tools do not appear or a connector option is missing.",
+  path: "/faq", label: "FAQ and troubleshooting", title: "FAQ and Troubleshooting: MCP Server, Dataset and Widget",
+  description: "Answers about The Face Analysis MCP server, dataset and widget: accounts, accuracy, citing, licenses, and fixes when tools do not appear.",
   h1: "FAQ and troubleshooting",
   lede: "Answers to the common questions about the MCP server, the dataset and the widget, and fixes for the problems people hit most often.",
   faq,
@@ -317,7 +324,7 @@ pages.push({
   blocks: [
     { t: "h2", text: "Packages and docs" },
     { t: "table", head: ["Date", "Change"], rows: [
-      [UPDATED, "`thefaceanalysis-embed` 0.2.0: all 11 measurement widgets (it was face shape only), `TOOLS` export and typed tool ids, a warning for unknown tool ids, a rewritten README; the embed page now has a live example, a platform guide and the full tool list."],
+      ["2026-10-18", "`thefaceanalysis-embed` 0.2.0: all 11 measurement widgets (it was face shape only), `TOOLS` export and typed tool ids, a warning for unknown tool ids, a rewritten README; the embed page now has a live example, a platform guide and the full tool list."],
       ["2026-10-17", `First release of \`${S.MCP_NPM}\`, \`thefaceanalysis-data\` and \`thefaceanalysis-embed\` at 0.1.0; these docs; the hosted MCP server at \`${URL_MCP}\`.`],
     ] },
     { t: "h2", text: "Measurement method" },
